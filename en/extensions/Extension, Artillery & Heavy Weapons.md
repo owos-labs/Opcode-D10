@@ -40,7 +40,7 @@ You can consult to the tables provided later on in this chapter for dealing with
 
 Indirect fire weaponry use **Artillery** for attack checks.
 
-Upon a failure, the impact point deviates in a random direction by an amount equals to: **Margin of Failure × the distance (in metres) specified in the table below** while on a success, the impact point will drift by **2d10 metres**.
+Upon a failure, the impact point deviates in a random direction by an amount equal to: **Margin of Failure × the distance (in metres) specified in the table below**.
 
 Certain kinds of indirect-fire weapons, e.g. large-calibre artillery and mortars, may also be used for direct fire against targets within **0.5× Range**, and uses a different deviation value on failure.
 
@@ -89,7 +89,7 @@ Apparently once you figured out about launch things towards dudes, the next logi
 
 HEAT Warheads are warheads that utilizes chemical energy to achieve armor defeat. This includes from the WWII-era Panzerfaust to the good old that they call it PG-7VL.
 
-Upon impact, a HEAT warhead deals fragmentation damage over a radius of **Damage Dice Count × 1 metre**, and an lethal overpressure radius of **Damage Dice Count / 5 metres, no less than 1.5 meters** (consult 1.5 Weapons and Moddings, explosives section) against soft targets. When resolving armour penetration, if the attack did not penetrate, it does not deal any damage against the crew, should the target be a vehicle.
+Upon impact, a HEAT warhead deals fragmentation damage over a radius of **Damage Dice Count × 1 metre**, and an lethal overpressure radius of **Damage Dice Count / 5 metres, no less than 1.5 meters** (consult 1.5 Weapons and Moddings, explosives section) against soft targets. When resolving armour penetration, if the attack fails to penetrate an enclosed armoured target, it deals no armour damage to components, but deals **0.1× overpressure damage** to any crew on the struck facing.
 
 ### Armour-Piercing / Kinetic Penetrators (AP)
 
@@ -147,22 +147,22 @@ MLRS systems are also included in this category due to the way they operate.
 
 ### Example Launch Platforms
 
-Here, Rate of Fire uses different rules as conventional weapons: the maximum number of rounds you can fire per turn. For weapons with autoloaders and ready-to-fire munition racks, we use an averaged value across the curve.
-Generally speaking, should a weapon comes with automatic fire mode, it can use all attack actions (e.g. suppressive fire) related to it.
+Here, Rate of Fire (ROF) uses the same RPM convention as conventional weapons, alongside an additional **ROF / Round** column for quick reference. For weapons with autoloaders and ready-to-fire munition racks, we use an averaged value across the curve.
+Generally speaking, should a weapon come with automatic fire mode, it can use all attack actions (e.g. suppressive fire) related to it.
 
-| Launch Platform | Weapon Type | Skill | Calibre | ROF / Reload | Projectile Velocity (m/s) | Range |
-| --- | --- | --- | --- | --- | --- | --- |
-| **30mm 6G25 AGS-30** | Heavy Weapon, Automatic Grenade Launcher | Artillery | 30x29 | 12 | 180 | 1000m |
-| **56-P-542 DshK M1938** | Heavy Weapon, Heavy Machine Gun | Heavy Weapons | 12.7x108 | 20 | 800 | 500m |
-| **14.5mm 56-P-562 KPV** | Heavy Weapon, Heavy Machine Gun | Heavy Weapons | 14.5x114 | 20 | 980 | 1500m |
-| **25mm M242 Bushmaster 8hp** | Heavy Weapon, Heavy Machine Gun | Heavy Weapons | 25x137 | 3 (Low ROF) / 6 (High ROF) | 1300 | 2000m |
-| **88mm KwK 43** | Heavy Weapon, Artillery | Artillery | 88x822 | 0.5 | 1000 | 2000m |
-| **76mm Gun M1** | Heavy Weapon, Artillery | Artillery | 76.2x585 | 1 | 1000 | 1500m |
-| **155mm M109A1B** | Artillery | Artillery | 155mm | 0.2 | 750 | 5000m |
-| **152mm 2A37** | Artillery | Artillery | 125mm | 0.3 | 700 | 4000m |
-| **203mm 2A44** | Artillery | Artillery | 203mm | 0.1 | 750 | 6000m |
-| **9K51 BM21 "Grad" M21** | MLRS | Artillery | 122mm | 6 (Reload every 15 minutes) | 800 | 15000m |
-| **M142 HIMARS MLRS** | MLRS | Artillery | 227mm | 2 (Every 10 minutes) | 1000 | 20000m |
+| Launch Platform | Weapon Type | Skill | Calibre | ROF (RPM) | ROF / Round | Projectile Velocity (m/s) | Range |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **30mm 6G25 AGS-30** | Heavy Weapon, Automatic Grenade Launcher | Artillery | 30x29 | 240 | 12 | 180 | 1000m |
+| **56-P-542 DshK M1938** | Heavy Weapon, Heavy Machine Gun | Heavy Weapons | 12.7x108 | 400 | 20 | 800 | 500m |
+| **14.5mm 56-P-562 KPV** | Heavy Weapon, Heavy Machine Gun | Heavy Weapons | 14.5x114 | 400 | 20 | 980 | 1500m |
+| **25mm M242 Bushmaster 8hp** | Heavy Weapon, Heavy Machine Gun | Heavy Weapons | 25x137 | 60 (Low ROF) / 120 (High ROF) | 3 (Low ROF) / 6 (High ROF) | 1300 | 2000m |
+| **88mm KwK 43** | Heavy Weapon, Artillery | Artillery | 88x822 | 10 | 0.5 | 1000 | 2000m |
+| **76mm Gun M1** | Heavy Weapon, Artillery | Artillery | 76.2x585 | 20 | 1 | 1000 | 1500m |
+| **155mm M109A1B** | Artillery | Artillery | 155mm | 4 | 0.2 | 750 | 5000m |
+| **152mm 2A37** | Artillery | Artillery | 152mm | 6 | 0.3 | 700 | 4000m |
+| **203mm 2A44** | Artillery | Artillery | 203mm | 2 | 0.1 | 750 | 6000m |
+| **9K51 BM21 "Grad" M21** | MLRS | Artillery | 122mm | 120 | 6 (Reload every 15 minutes) | 800 | 15000m |
+| **M142 HIMARS MLRS** | MLRS | Artillery | 227mm | 40 | 2 (Every 10 minutes) | 1000 | 20000m |
 
 ### Example Ammunition
 
@@ -181,7 +181,7 @@ Generally speaking, should a weapon comes with automatic fire mode, it can use a
 | **203mm 3VOF34 (3OF43)** | 203mm | 500 | HE | 21D10+6 |
 | **203mm 3VOF35 (3OF44)** | 203mm | 450 | HE | 20D10+6 |
 | **122mm 9M22U (9N51)** | 122mm | 200 | HE | 24D4-14 |
-| **227mm M26** | 227mm | 1000 | HEAT | 10D10+3, 100m |
+| **227mm M26** | 227mm | 1000 | Cluster HEAT | 10D10+3, 100m |
 | **227mm M31A1** | 227mm | 200 | HE | 30D4-20 |
 
 # Artillery Combat
@@ -203,8 +203,8 @@ At the beginning of any artillery engagement, both sides have a base Localizatio
 For example, suppose there are three participants, A, B, and C, A and B are 15km apart, B and C are 13km apart while A and C are 20km apart, their respective Localization Difficulties within the tracker would be:
 
 - **A against B: 155**
-- **A against C: 185**
-- **B against C: 205**
+- **B against C: 135**
+- **A against C: 205**
 
 Each participant comes with a unique Localization Difficulty tracker against every other participant who is not already located. Should the defender is within the direct fire range from the attacker at the beginning of the engagement, both sides may immediately obtain **Exact Localization**.
 
@@ -372,17 +372,17 @@ You may use **Operate (Computers — Guidance Systems)** for guidance, replacing
 
 ### Example Launch Platforms and Ammunition
 
-| Launch Platform | Seeker / Guidance Type | Skill | AP | Tracking | Damage Type | Damage | ROF / Reload | Projectile Velocity (m/s) | Range |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **6G3-2 RPG-7V2(PG-7VM)** | Manual | Heavy Weapons | 2150 | — | HEAT | 4D10+2 | 0.5 | 180 | 300 |
-| **6G19 RPG-27 (7P47)** | Manual | Heavy Weapons | 4300 | — | HEAT | 5D10+2 | — (Disposable) | 180 | 300 |
-| **9P111(9M14)** | MCLOS | Guided Weapons | 3500 | — | HEAT | 4D10+4 | 0.2 | 180 | 2500 |
-| **9P135M(9M111 Fagot)** | SACLOS | Guided Weapons | 3500 | — | HEAT | 5D10+4 | 0.2 | 200 | 2500 |
-| **9P135M(9M113M Konkurs-M)** | SACLOS | Guided Weapons | 4550 | — | HEAT | 6D10+3 | 0.2 | 200 | 2500 |
-| **BGM-71 TOW** | SACLOS | Guided Weapons | 5000 | — | HEAT | 5D10+6 | 0.1 | 250 | 3000 |
-| **FGM-148 Javelin** | TVM(IR) | Guided Weapons, Heavy Weapons | 5000 | 10 | HEAT | 6D10+3 | — (Disposable) | 200 | 3000 |
-| **HN-5(9K32 Strela-2)** | TVM(IR) | Guided Weapons, Heavy Weapons | 350 | 15 | HE | 3D10+2 | 0.2 | 650 | 2000 |
-| **9K135 (9M133 Kornet)** | SACLOS | Guided Weapons | 13500 | — | HEAT(Tandem) | 5D10 | 0.4 | 300 | 4500 |
-| **Spike** | TVM(VIS) | Guided Weapons, Heavy Weapons | 7000 | 10 | HEAT | 5D10+3 | 0.1 | 180 | 5000 |
-| **One way attack FPV(HE)** | CV(VIS/IR) | Operate (Rotary Wing Aircraft), Guided Weapons, Operate (US&V) | 15 | 15 | HE | 2D6+3 | — | 10 | 2000 (From Starting Point) |
-| **LR one way attack UAV(HE)** | GNSS/CV/TVM | Guided Weapons, Operate (Computers), Operate (US&V), Operate (Fixed Wing Aircraft) | 100 | 15 | HE | 10D10 | — | 100 | 50000 |
+| Launch Platform | Seeker / Guidance Type | Skill | AP | Tracking | Damage Type | Damage | ROF (RPM) | ROF / Round | Projectile Velocity (m/s) | Range |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **6G3-2 RPG-7V2(PG-7VM)** | Manual | Heavy Weapons | 2150 | — | HEAT | 4D10+2 | 10 | 0.5 | 180 | 300 |
+| **6G19 RPG-27 (7P47)** | Manual | Heavy Weapons | 4300 | — | HEAT | 5D10+2 | — | — (Disposable) | 180 | 300 |
+| **9P111(9M14)** | MCLOS | Guided Weapons | 3500 | — | HEAT | 4D10+4 | 4 | 0.2 | 180 | 2500 |
+| **9P135M(9M111 Fagot)** | SACLOS | Guided Weapons | 3500 | — | HEAT | 5D10+4 | 4 | 0.2 | 200 | 2500 |
+| **9P135M(9M113M Konkurs-M)** | SACLOS | Guided Weapons | 4550 | — | HEAT | 6D10+3 | 4 | 0.2 | 200 | 2500 |
+| **BGM-71 TOW** | SACLOS | Guided Weapons | 5000 | — | HEAT | 5D10+6 | 2 | 0.1 | 250 | 3000 |
+| **FGM-148 Javelin** | TVM(IR) | Guided Weapons, Heavy Weapons | 5000 | 10 | HEAT | 6D10+3 | — | — (Disposable) | 200 | 3000 |
+| **HN-5(9K32 Strela-2)** | TVM(IR) | Guided Weapons, Heavy Weapons | 350 | 15 | HE | 3D10+2 | 4 | 0.2 | 650 | 2000 |
+| **9K135 (9M133 Kornet)** | SACLOS | Guided Weapons | 13500 | — | HEAT(Tandem) | 5D10 | 8 | 0.4 | 300 | 4500 |
+| **Spike** | TVM(VIS) | Guided Weapons, Heavy Weapons | 7000 | 10 | HEAT | 5D10+3 | 2 | 0.1 | 180 | 5000 |
+| **One way attack FPV(HE)** | CV(VIS/IR) | Operate (Rotary Wing Aircraft), Guided Weapons, Operate (US&V) | 15 | 15 | HE | 2D6+3 | — | — | 10 | 2000 (From Starting Point) |
+| **LR one way attack UAV(HE)** | GNSS/CV/TVM | Guided Weapons, Operate (Computers), Operate (US&V), Operate (Fixed Wing Aircraft) | 100 | 15 | HE | 10D10 | — | — | 100 | 50000 |

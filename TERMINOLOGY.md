@@ -47,13 +47,13 @@ Abbreviations stay in English in both languages unless noted.
 
 | English | 中文 | Abbr. | Formula (EN) | Notes |
 | --- | --- | --- | --- | --- |
-| Movement Speed | 移动速度 | MOV | `(BOD + REF) × 2` m | *open:* CN 1.1 writes `BOD+REF` without `×2` — align to EN |
-| Perception Range | 感知距离 | SENS | `(REF + WIL) × 2` m | A/V/S sub-ranges in rules |
+| Movement Speed | 移动速度 | MOV | `BOD + REF` m | Aligned across EN & CN |
+| Perception Range | 感知距离 | SENS | `(REF + WIL) × 2` m | `A = SENS`, `V = SENS × 10`, `S = SENS × 0.5` |
 | Hit Points | 受击点数 | HP | `(WIL×0.5 + BOD×2) + 6` | CN keeps「受击点数」; HP abbr. OK in tables |
 | Weight Tolerance | 负重 / 最大承载重量 | WGT | `20 + 10×BOD` kg | *alias:* 1.1 uses「负重」; 1.1.1 uses「最大承载重量」→ prefer **负重 (WGT)** in prose, spell out formula in 1.1.1 |
 | Carryable Weight | 可承载重量 | | | Loose gear + hands + pack capacity |
 | Encumbrance | 负重（当前） | | | Current load vs WGT thresholds |
-| Initiative | 主动性 / 先攻 | | `1D10 + REF + mods` | CN often adds「先攻」in parentheses |
+| Initiative | 主动性 / 先攻 | | `1D10 + REF + WIL + mods` | `REF ≥ 8` → `2D10` (non-cumulative); CN often adds「先攻」in parentheses |
 
 ---
 
@@ -70,7 +70,7 @@ Abbreviations stay in English in both languages unless noted.
 | Disguise | 伪装 | CHR / WIL | |
 | Operate | 器用 | REF / INT | Vehicles, tools, computers |
 | Library | 图书馆 | INT / WIL | Research / databases |
-| Reconnaissance | 侦察 | INT | Perception saves often `INT + 感知：侦察` |
+| Reconnaissance | 侦察 | INT | Anti-Ambush Perception Save uses `1D10 + INT + 侦察` |
 | Fabrication | 制造 | INT | |
 | Knowledge | 知识 | INT | |
 | Concealment | 潜藏 | INT / WIL / REF | Stealth uses this skill |
@@ -104,7 +104,7 @@ Abbreviations stay in English in both languages unless noted.
 | English | 中文 | Key Attributes | Notes |
 | --- | --- | --- | --- |
 | Artillery | 炮术 | INT | Rifled/s smoothbore guns, rockets, mortars, missiles |
-| Heavy Weapons | 重武器 | REF | HMG, autocannon, AGL at direct fire; *open:* CN header once wrote「重火力」as attr label — use **重武器** |
+| Heavy Weapons | 重武器 | REF | HMG, autocannon, AGL at direct fire (`REF + Heavy Weapons` / `反射+重武器`) |
 | Guided Weapons (specialisation) | 制导武器 | | Under Artillery or cross-skill |
 | Counter-Battery (specialisation) | 反炮击 | | `炮术（反炮击）` |
 | Driving (vehicle category) | 驾驶（载具类别） | | Extension: vehicles |
@@ -123,13 +123,13 @@ Abbreviations stay in English in both languages unless noted.
 | Under Pressure | 承受压力 | +2 |
 | Untrained | 未受训 | +5 |
 | Luck Save | 幸运豁免 | |
-| Perception Save | 感知豁免 | |
+| Perception Save | 感知豁免 | `1D10 + WIL + Focus/Perception` (Anti-Ambush: `1D10 + INT + Reconnaissance`) |
 | Reflex Save | 反射豁免 | |
 | Agility Save | 敏捷豁免 | Used vs suppression, some guided weapons |
 | Fortitude Save | 强韧豁免 | |
 | Stun Save | 晕眩豁免 | `1D10 + WIL + 强韧 vs 10 + 晕眩点数` |
 | Death Save | 死亡豁免 | `1D10 + BOD + 强韧 vs 10 + 已受到的伤害` |
-| Stabilise Wounds | 稳定伤势 | Standard action; CN 稳定伤势 |
+| Stabilise Wounds | 稳定伤势 | Standard Action (other) / Full Action (self), default DC 15; CN 稳定伤势 |
 | Stun Meter / Stun Points | 晕眩点数计量槽 / 晕眩点数 | |
 
 ---
@@ -159,10 +159,10 @@ Abbreviations stay in English in both languages unless noted.
 
 | English | 中文 | Notes |
 | --- | --- | --- |
-| Combat Round | 战斗轮 | 3 seconds |
+| Combat Round | 战斗轮 | 3.3 seconds (infantry/vehicles); 6.6 seconds (artillery duel) |
 | Ambush | 伏击 | |
 | Ambush Round / Ambush Window | 伏击轮 / 伏击窗口 | |
-| Action Queue | 动作队列 | |
+| Action Queue | 动作队列 | 1st=3 (min 1 action), 2nd=+6 (9), 3rd=+9 (18), 4th=+12 (30) |
 | Movement Action | 移动动作 | |
 | Free Action | 自由动作 | |
 | Standard Action / Action | 标准动作 / 动作 | |
@@ -172,7 +172,7 @@ Abbreviations stay in English in both languages unless noted.
 | Unified penalty | 统一惩罚值 | Multi-action penalty |
 | Ranged Attack | 远程攻击 | |
 | Melee Attack | 近战攻击 | |
-| Rate of Fire (ROF) | 射速 | Rounds per minute |
+| Rate of Fire (ROF) | 射速 | Rounds per minute (RPM) for light & heavy weapons; tables also list `ROF / Round` (`ROF / 20`) |
 | Walk your fire | Walk your fire | Keep English in CN narrative examples OK |
 | Penetration | 穿透 / 穿甲 | AR context: 穿甲; ammo stat: 穿透 |
 | Over-penetration | 过穿 | |
@@ -325,11 +325,11 @@ Cover aim modifiers (stack with localization):
 
 | Topic | EN | CN today | Recommendation |
 | --- | --- | --- | --- |
-| MOV formula | `(BOD+REF)×2` | `BOD+REF` in 1.1 | Fix CN to match EN |
+| MOV formula | `BOD + REF` | `BOD + REF` | Resolved — aligned to `BOD + REF` in EN & CN |
 | WGT label | Weight Tolerance | 负重 / 最大承载重量 | **负重 (WGT)** in 1.1; **最大承载重量** as section title in 1.1.1 only |
-| BOD attribute name | Constitution | 体质 | Keep both; note Fortitude skill = 强韧 |
+| BOD attribute name | Constitution | 体质 | Keep both; note Fortitude skill = 强韧 (used in Stun/Death saves) |
 | Localization EN labels | Exact vs Precise | 精确 vs 完全 | Table above; EN "Exact" ≠ intuitive "precise" |
-| Heavy Weapons attr line | REF + Heavy Weapons | 敏捷+重火力 | Use **反射+重武器** |
+| Heavy Weapons attr line | REF + Heavy Weapons | 反射+重武器 | Resolved — aligned to **REF + Heavy Weapons** / **反射+重武器** |
 | Stabilise vs Stabilize | Stabilise Wounds | 稳定伤势 | EN `-ise`; CN 稳定 |
 
 ---
