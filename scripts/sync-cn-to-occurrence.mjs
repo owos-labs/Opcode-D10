@@ -20,6 +20,7 @@ const MAP = JSON.parse(fs.readFileSync(path.join(__dirname, "cn-lore-map.json"),
 const args = new Set(process.argv.slice(2));
 const setRuleType = args.has("--set-rule-type");
 const dryRun = args.has("--dry-run");
+const wipeDocState = !args.has("--keep-doc-state");
 
 function loadEnvFile(filePath) {
   if (!fs.existsSync(filePath)) return;
@@ -59,11 +60,14 @@ for (const { id, file } of MAP) {
   const patch = {
     content,
     updated_at: new Date().toISOString(),
+    ...(wipeDocState ? { doc_state: null } : {}),
     ...(setRuleType ? { type: "rule", is_auto: false } : {}),
   };
 
   if (dryRun) {
-    console.log(`[DRY-RUN] PATCH ${file} -> ${id} (${content.length} chars${setRuleType ? ", type=rule, is_auto=false" : ""})`);
+    console.log(
+      `[DRY-RUN] PATCH ${file} -> ${id} (${content.length} chars${setRuleType ? ", type=rule, is_auto=false" : ""}${wipeDocState ? ", doc_state=null" : ""})`
+    );
     continue;
   }
 
@@ -82,7 +86,9 @@ for (const { id, file } of MAP) {
     console.error(`FAIL ${file} (${id}): ${response.status} ${body}`);
     process.exit(1);
   }
-  console.log(`OK ${file} -> ${id} (${content.length} chars${setRuleType ? ", type=rule" : ""})`);
+  console.log(
+    `OK ${file} -> ${id} (${content.length} chars${setRuleType ? ", type=rule" : ""}${wipeDocState ? ", doc_state wiped" : ""})`
+  );
 }
 
 console.log(`${dryRun ? "[DRY-RUN] Verified" : "Synced"} ${MAP.length} CN rulebook entries.`);

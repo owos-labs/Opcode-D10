@@ -102,11 +102,28 @@ if (!url || !key) {
 }
 
 const rest = `${url.replace(/\/$/, "")}/rest/v1/lore_entries`;
+const worldsRest = `${url.replace(/\/$/, "")}/rest/v1/worlds`;
 const headers = {
   apikey: key,
   Authorization: `Bearer ${key}`,
   "Content-Type": "application/json",
 };
+
+// Resolve world owner for NOT NULL `created_by` on INSERT
+const worldRes = await fetch(
+  `${worldsRest}?id=eq.${encodeURIComponent(worldId)}&select=id,created_by`,
+  { headers }
+);
+if (!worldRes.ok) {
+  console.error(`Failed to query target world: ${worldRes.status} ${await worldRes.text()}`);
+  process.exit(1);
+}
+const worldRows = await worldRes.json();
+const worldCreatedBy = worldRows?.[0]?.created_by;
+if (!worldCreatedBy) {
+  console.error(`Target world ${worldId} not found or missing created_by.`);
+  process.exit(1);
+}
 
 // Fetch existing system entries in target world for idempotent title matching
 const existingRes = await fetch(
@@ -139,6 +156,7 @@ for (const { entry, content, summary } of prepared) {
     entry_visibility: entry.entry_visibility || "hidden",
     weight: Number.isFinite(entry.weight) ? entry.weight : 50,
     tags: Array.isArray(entry.tags) ? entry.tags : [],
+    doc_state: null,
     updated_at: new Date().toISOString(),
   };
 
@@ -161,7 +179,7 @@ for (const { entry, content, summary } of prepared) {
     const res = await fetch(rest, {
       method: "POST",
       headers: { ...headers, Prefer: "return=representation" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({ ...payload, created_by: worldCreatedBy }),
     });
     if (!res.ok) {
       console.error(`FAIL INSERT ${entry.title}: ${res.status} ${await res.text()}`);
