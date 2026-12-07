@@ -3,216 +3,117 @@
   "target_world_name": "Opcode:// D10",
   "rule_book": "Opcode",
   "source_language": "cn",
-  "schema_version": "2",
   "notes": "Opcode:// D10 中文 LLM 系统规则模块（type='system', entry_visibility='hidden'）。由 scripts/sync-system-to-occurrence.mjs 幂等同步至 Supabase。",
   "entries": [
     {
+      "id": "fea5f054-53ec-452c-8a02-21ff598e9d77",
       "file": "system/01_core_engine.md",
       "title": "Opcode:// D10 [SYS] 01 核心规则引擎",
       "type": "system",
       "is_auto": true,
       "entry_visibility": "hidden",
       "weight": 100,
-      "summary": "常驻核心：1D10 检定公式、DC 阶梯(10-30)、大成功/大失败、先攻(REF>=8掷2D10+REF+WIL)、动作队列(3/6/9/12)、衍生属性(MOV/SENS/HP/WGT)、豁免公式与 Schema v2 键名。",
-      "tags": [
-        "opcode",
-        "system",
-        "核心",
-        "检定",
-        "dc",
-        "先攻",
-        "动作队列",
-        "豁免",
-        "衍生属性",
-        "schema"
-      ],
-      "id": "fea5f054-53ec-452c-8a02-21ff598e9d77"
+      "summary": "常驻核心:1D10检定/DC(10-30)/极值/先攻(REF>=8掷2D10+REF+WIL)/队列(3/6/9/12)/衍生(MOV/SENS第六感/HP/LUK重骰池)/默认甲弹与掷骰键名。",
+      "tags": ["opcode", "system", "核心", "检定", "dc", "先攻", "动作队列", "豁免", "衍生属性"]
     },
     {
+      "id": "51fdba0e-b3e4-4b47-bd41-754c6de7f8bd",
       "file": "system/02_skills_and_checks.md",
       "title": "Opcode:// D10 [SYS] 02 技能表、专精与长线检定",
       "type": "system",
       "is_auto": false,
       "entry_visibility": "hidden",
       "weight": 90,
-      "summary": "需要查 22 项基础技能关键属性、Schema v2 规范键名、专精加值(专精+floor(专精/2))或超 1 小时累加长线检定时按需加载。",
-      "tags": [
-        "opcode",
-        "system",
-        "技能",
-        "专精",
-        "长线检定",
-        "skills",
-        "specialization"
-      ],
-      "id": "51fdba0e-b3e4-4b47-bd41-754c6de7f8bd"
+      "summary": "查22项技能键名/关键属性、专精加值(专精+floor(专精/2))或>1h累加长线检定时按需加载。",
+      "tags": ["opcode", "system", "技能", "专精", "长线检定", "skills", "specialization"]
     },
     {
+      "id": "a685eb0e-b2ed-4589-ac54-9f5cd29b4d25",
       "file": "system/03_health_wounds_saves.md",
       "title": "Opcode:// D10 [SYS] 03 生命、部位伤势与豁免",
       "type": "system",
       "is_auto": false,
       "entry_visibility": "hidden",
       "weight": 90,
-      "summary": "涉及受伤、1D10 命中部位、部位摧毁/分离、晕眩槽与晕眩豁免(躯干摧毁固定 DC15)、死亡豁免、稳定伤势(他人标动/自救整轮)或可选血量规则时按需加载。",
-      "tags": [
-        "opcode",
-        "system",
-        "生命",
-        "hp",
-        "部位",
-        "摧毁",
-        "分离",
-        "晕眩豁免",
-        "死亡豁免",
-        "稳定伤势"
-      ],
-      "id": "a685eb0e-b2ed-4589-ac54-9f5cd29b4d25"
+      "summary": "受伤、1D10部位命中、摧毁/分离、晕眩豁免(躯干固定DC15)、死亡豁免、稳定伤势(他人标动/自救整轮)或可选血量时按需加载。",
+      "tags": ["opcode", "system", "生命", "hp", "部位", "摧毁", "分离", "晕眩豁免", "死亡豁免", "稳定伤势"]
     },
     {
+      "id": "b78c4e34-5416-49e9-a048-2ba190b4b4d4",
       "file": "system/04_combat_actions_ranged.md",
       "title": "Opcode:// D10 [SYS] 04 战斗轮、动作与远程射击",
       "type": "system",
       "is_auto": false,
       "entry_visibility": "hidden",
       "weight": 90,
-      "summary": "进入战斗、伏击(INT+recon 反伏击)、多动惩罚、瞄准、自动射击(ROF RPM 与 /20 /60 衰减)、火力压制、射程 DC、投掷、换弹、延迟/条件动作或全力防御时按需加载。",
-      "tags": [
-        "opcode",
-        "system",
-        "战斗轮",
-        "伏击",
-        "动作队列",
-        "远程",
-        "射击",
-        "自动射击",
-        "火力压制",
-        "换弹"
-      ],
-      "id": "b78c4e34-5416-49e9-a048-2ba190b4b4d4"
+      "summary": "战斗轮、伏击(INT+recon)、多动罚、瞄准、自动射击(ROF RPM与/20/60衰减)、压制、射程DC、投掷/换弹/全力防御时按需加载。",
+      "tags": ["opcode", "system", "战斗轮", "伏击", "动作队列", "远程", "射击", "自动射击", "火力压制", "换弹"]
     },
     {
+      "id": "13ee2b87-5ce0-4f97-a192-fb7e91e7515d",
       "file": "system/05_weapons_explosives_melee.md",
       "title": "Opcode:// D10 [SYS] 05 武器、霰弹、爆炸物与近战",
       "type": "system",
       "is_auto": false,
       "entry_visibility": "hidden",
       "weight": 80,
-      "summary": "涉及枪械故障卡壳、霰弹(独头/鹿弹/鸟弹)、1.5 可选未击穿/过穿开关、高爆/破片/热能/烟雾弹、近战武术对抗预判、徒手搏击或常见枪弹面板时按需加载。",
-      "tags": [
-        "opcode",
-        "system",
-        "武器",
-        "弹药",
-        "霰弹",
-        "爆炸物",
-        "手雷",
-        "烟雾弹",
-        "近战",
-        "徒手"
-      ],
-      "id": "13ee2b87-5ce0-4f97-a192-fb7e91e7515d"
+      "summary": "枪械卡壳、霰弹(独头/鹿弹/鸟弹)、1.5未穿/过穿开关、HE/Frag/Thermal/烟雾、近战武术预判、徒手搏击或枪弹面板时按需加载。",
+      "tags": ["opcode", "system", "武器", "弹药", "霰弹", "爆炸物", "手雷", "烟雾弹", "近战", "徒手"]
     },
     {
+      "id": "fb5c2dac-f863-4592-966d-c864bb8633fc",
       "file": "system/06_armor_cover_info.md",
       "title": "Opcode:// D10 [SYS] 06 护甲、掩体与战场定位",
       "type": "system",
       "is_auto": false,
       "entry_visibility": "hidden",
       "weight": 80,
-      "summary": "涉及护甲 AR 评级/叠层/材质(UHMWPE/陶瓷/钢)、掩体 AR+SSP 默认加算 vs 1.5 可选开关、掩体材质表、模糊/精确/完全定位信息等级与遮蔽修正时按需加载。",
-      "tags": [
-        "opcode",
-        "system",
-        "护甲",
-        "ar",
-        "掩体",
-        "ssp",
-        "遮蔽",
-        "定位",
-        "信息经济学"
-      ],
-      "id": "fb5c2dac-f863-4592-966d-c864bb8633fc"
+      "summary": "护甲AR/叠层/材质(UHMWPE/陶瓷/钢)、掩体AR+SSP默认加算vs1.5开关、掩体材质表、模糊/精确/完全定位与遮蔽修正时按需加载。",
+      "tags": ["opcode", "system", "护甲", "ar", "掩体", "ssp", "遮蔽", "定位", "信息经济学"]
     },
     {
+      "id": "b6faada0-5158-4d9e-b697-05224499457b",
       "file": "system/07_encumbrance.md",
       "title": "Opcode:// D10 [SYS] 07 可选规则：进阶负重",
       "type": "system",
       "is_auto": false,
       "entry_visibility": "hidden",
       "weight": 60,
-      "summary": "开启进阶负重规则时按需加载：WGT=20+10×BOD、超 1/2/3/4/100% 惩罚、超载强韧豁免(每超5kg升1档，失败双腿各1d4)与衣物/手持携行上限。",
-      "tags": [
-        "opcode",
-        "system",
-        "负重",
-        "wgt",
-        "超载",
-        "携行"
-      ],
-      "id": "b6faada0-5158-4d9e-b697-05224499457b"
+      "summary": "开启负重时按需加载:WGT=20+10×bod、>=50%/75%/>100%WGT罚、超载强韧豁免(每超5kg+1档,败双腿各1d4)与随身携行上限。",
+      "tags": ["opcode", "system", "负重", "wgt", "超载", "携行"]
     },
     {
+      "id": "3e25bceb-c698-413f-96ed-4d58b31b7fed",
       "file": "system/08_ext_heavy_weapons_artillery.md",
       "title": "Opcode:// D10 [SYS] 08 扩展：重火力与战斗部",
       "type": "system",
       "is_auto": false,
       "entry_visibility": "hidden",
       "weight": 50,
-      "summary": "出现重机枪、机炮、迫击炮、火炮、火箭炮或集束/HEAT/AP/HE/箭弹战斗部时按需加载：炮术/重武器技能、曲射偏移表、飞行延迟幸运对抗与典型重火力平台。",
-      "tags": [
-        "opcode",
-        "system",
-        "扩展",
-        "重火力",
-        "炮术",
-        "战斗部",
-        "heat",
-        "集束弹",
-        "迫击炮"
-      ],
-      "id": "3e25bceb-c698-413f-96ed-4d58b31b7fed"
+      "summary": "重机枪/机炮/迫击炮/火炮/火箭炮或HEAT/AP/HE/箭弹/集束弹时按需加载:炮术/重武器、曲射偏移表、飞行延迟幸运对抗与平台面板。",
+      "tags": ["opcode", "system", "扩展", "重火力", "炮术", "战斗部", "heat", "集束弹", "迫击炮"]
     },
     {
+      "id": "2fb3910c-58b7-4829-bf8e-6daa2b0839a8",
       "file": "system/09_ext_artillery_guidance.md",
       "title": "Opcode:// D10 [SYS] 09 扩展：炮战、雷达与制导武器",
       "type": "system",
       "is_auto": false,
       "entry_visibility": "hidden",
       "weight": 50,
-      "summary": "进入 6.6s 远程炮战、反炮击定位池(15+10/km)、观察哨修正、一至三代反炮兵雷达、CLOS/COLOS/主动射后不管导弹或 FPV 无人机制导时按需加载。",
-      "tags": [
-        "opcode",
-        "system",
-        "扩展",
-        "炮战",
-        "反炮兵雷达",
-        "制导",
-        "导弹",
-        "fpv"
-      ],
-      "id": "2fb3910c-58b7-4829-bf8e-6daa2b0839a8"
+      "summary": "6.6s远程炮战、反炮击定位池(15+10/km)、观察哨修正、1-3代反炮兵雷达、CLOS/COLOS/主动射后不管导弹或FPV制导时按需加载。",
+      "tags": ["opcode", "system", "扩展", "炮战", "反炮兵雷达", "制导", "导弹", "fpv"]
     },
     {
+      "id": "2e3da9fb-2d62-48c4-a9cd-c85253d76447",
       "file": "system/10_ext_vehicles.md",
       "title": "Opcode:// D10 [SYS] 10 扩展：载具战斗与空战",
       "type": "system",
       "is_auto": false,
       "entry_visibility": "hidden",
       "weight": 50,
-      "summary": "出现坦克、装甲车、飞行器或无人载具战斗时按需加载：乘员资质、六面一击毁伤组件表、车长先攻与单动限制、载具直射表(>2倍=35)与空战雷达代差。",
-      "tags": [
-        "opcode",
-        "system",
-        "扩展",
-        "载具",
-        "坦克",
-        "飞行器",
-        "无人机",
-        "空战",
-        "雷达"
-      ],
-      "id": "2e3da9fb-2d62-48c4-a9cd-c85253d76447"
+      "summary": "坦克/装甲车/飞行器/无人载具战斗时按需加载:乘员资质、六面一击毁伤、车长先攻与单动限、载具直射DC(>2×=35)与空战雷达代差。",
+      "tags": ["opcode", "system", "扩展", "载具", "坦克", "飞行器", "无人机", "空战", "雷达"]
     }
   ]
 }
